@@ -1,0 +1,11 @@
+{
+  "kind": "Harbor configuration dry run on local fixture, no trial or provider request",
+  "harborVersion": "0.28.0",
+  "piVersion": "1.9.0",
+  "adapter": "eval.harbor_adapter:CopperroutePi",
+  "model": "anthropic/claude-opus-5-5",
+  "sandbox": "docker",
+  "selectedFixtureTasks": [
+    "sample__repository-1"
+  ]
+}

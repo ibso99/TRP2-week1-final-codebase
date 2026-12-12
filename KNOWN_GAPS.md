@@ -1,0 +1,14 @@
+# Known gaps
+
+- The five shared SWE-rebench IDs are in `HELDOUT.md`. Official A/B/Best outputs are pending. The Gemini/Groq Harbor pilot is a local task with one trial per mode. The default rules engine is provisional. Benchmark accuracy, savings, forecast accuracy, and latency remain unmeasured on the official tasks.
+- The pilot used 0.1.2 and all three modes logged a successful-edit observer exception. Version 0.1.3 fixes the missing map and verifies the escalation in a scripted Pi run. A fresh live run of 0.1.3 is pending.
+- The prefix estimator uses approximate token counts and assumes repeated model and effort settings preserve up to the previously cached token count. Provider tokenization, message formatting, tokenizer changes, cache eligibility, TTL and incidental prompt mutations can change the bill.
+- The spend ceiling is checked using next-call estimates. Long outputs, native retries and Pi-initiated compaction calls may exceed it. The report uses provider usage available through Pi, and costs are derived from catalog rates. Discounts, credits and provider-side usage absent from Pi require separate invoice reconciliation.
+- The benchmark report requires usage and cost for every completed request. It counts failed attempts without usage and calculates reference spend from the usage providers reported.
+- The path rules enforce a model tier at tool dispatch. Shell access at the frontier tier still relies on Harbor’s sandbox. Tool-free subtasks can only analyze the text in their specs.
+- Direct Gemini 3 and newer may require a new user message to resume after an incompatible tool call and required escalation in the current turn. This can end a noninteractive benchmark attempt early.
+- Cross-provider tool arguments can fail validation. Pi's `read` tool requires numeric `offset` and `limit` when those optional fields are supplied. The router leaves tool validation to Pi. Provider throttling can still interrupt a task when the quota or the fallback rules prevent a successful retry.
+- Trace context counts identify recognized payload shapes. Their counts can use different units for different APIs and cannot attribute every encoded block to a source message. The Pi transformer test is scripted and the live pilot predates these counters.
+- No live provider experiment yet establishes whether changes in reasoning effort preserve either provider’s cache.
+- The original forecasts are in `PREDICTIONS.md`. The supplied file describes itself as proposed and does not establish the interim commit history. Record the actual pre-run commit in the submission repository. The Brier score is pending the official runs.
+- The planned Harbor runs use one trial at a time. They give limited exposure to concurrent-process throttling. Pi's normalized usage counters may also hide whether the provider omitted a cache field. Report both evidence limits when scoring the original forecasts.

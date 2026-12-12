@@ -1,0 +1,17 @@
+{
+  "name": "copperroute",
+  "version": "0.1.3",
+  "description": "Cache-aware model and effort routing for Pi",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node tests/pi-smoke.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true
+}

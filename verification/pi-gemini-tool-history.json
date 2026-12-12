@@ -1,0 +1,557 @@
+{
+  "fixture": "Scripted local providers with synthetic token usage",
+  "scenario": "gemini-replay",
+  "pi": "1.9.0",
+  "events": [
+    {
+      "timestamp": 1797098491203,
+      "mode": "Best",
+      "type": "plugin_loaded",
+      "version": "0.1.3",
+      "policyVersion": "1.1.0",
+      "policyHash": "53f5493de2b2dee48bd5c15005d0741a6eb6852475938d98940c5a420fe1c1b0",
+      "engine": "rules",
+      "initialModel": "google/gemini-4-fixture"
+    },
+    {
+      "timestamp": 1797098493230,
+      "mode": "Best",
+      "type": "tool_blocked",
+      "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+      "decisionId": "96bed186-af92-419d-9232-f1e0c7a770b7:2",
+      "tool": "bash",
+      "rule": "shell_floor"
+    }
+  ],
+  "records": [
+    {
+      "id": "96bed186-af92-419d-9232-f1e0c7a770b7:1",
+      "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+      "phase": "parent",
+      "mode": "Best",
+      "timestamp": 1797098491207,
+      "policyVersion": "1.1.0",
+      "policyHash": "53f5493de2b2dee48bd5c15005d0741a6eb6852475938d98940c5a420fe1c1b0",
+      "engine": "rules",
+      "features": {
+        "phase": "parent",
+        "turn": 0,
+        "taskCharacters": 22,
+        "prefixTokens": 1490,
+        "sensitive": false,
+        "shellRequired": false,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0,
+        "cleanTurns": 0,
+        "sinceSwitch": null,
+        "lastLatencyMs": null,
+        "retryableModel": null,
+        "toolCallModels": []
+      },
+      "advice": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium",
+        "confidence": 0.75,
+        "reason": "initial repository diagnosis"
+      },
+      "active": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium"
+      },
+      "decision": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium",
+        "rule": "engine_advice",
+        "candidateRule": "engine_advice",
+        "stop": false,
+        "stay": {
+          "model": "google/gemini-4-fixture",
+          "effort": "medium",
+          "prefixTokens": 1490,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1490,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.00298,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.01738
+          },
+          "outputUsdPerMillion": 12
+        },
+        "switch": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1490,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1490,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0004917000000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.0013437000000000002
+          },
+          "outputUsdPerMillion": 0.71
+        },
+        "selected": {
+          "model": "google/gemini-4-fixture",
+          "effort": "medium",
+          "prefixTokens": 1490,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1490,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.00298,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.01738
+          },
+          "outputUsdPerMillion": 12
+        }
+      },
+      "context": "Pi-managed session history",
+      "switchContextLoss": null,
+      "contextObservation": {
+        "cacheEpoch": 0,
+        "compacted": false,
+        "priorThinkingByModel": {},
+        "encoded": {
+          "format": "messages",
+          "items": 2,
+          "thinking": 0,
+          "toolCalls": 0
+        }
+      },
+      "effectiveModel": "google/gemini-4-fixture",
+      "effectiveEffort": "medium",
+      "actual": {
+        "type": "usage",
+        "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+        "mode": "Best",
+        "phase": "parent",
+        "decisionId": "96bed186-af92-419d-9232-f1e0c7a770b7:1",
+        "model": "google/gemini-4-fixture",
+        "elapsedMs": 0,
+        "stopReason": "error",
+        "failure": "provider_unavailable",
+        "usage": null
+      },
+      "requestAttempts": 1,
+      "callOutcome": "error",
+      "pinnedEstimate": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium",
+        "prefixTokens": 1490,
+        "cacheReason": "no_prior_request",
+        "cacheAgeMs": null,
+        "cacheTtlSeconds": 300,
+        "usage": {
+          "input": 1490,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1200
+        },
+        "usd": {
+          "uncachedInput": 0.00298,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0.0144,
+          "total": 0.01738
+        },
+        "outputUsdPerMillion": 12
+      },
+      "encodedPayloadTokensApprox": 46,
+      "observedSignals": {
+        "cleanTurns": 0,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0
+      },
+      "taskOutcome": "tool_history_stop"
+    },
+    {
+      "id": "96bed186-af92-419d-9232-f1e0c7a770b7:2",
+      "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+      "phase": "parent",
+      "mode": "Best",
+      "timestamp": 1797098493226,
+      "policyVersion": "1.1.0",
+      "policyHash": "53f5493de2b2dee48bd5c15005d0741a6eb6852475938d98940c5a420fe1c1b0",
+      "engine": "rules",
+      "features": {
+        "phase": "parent",
+        "turn": 1,
+        "taskCharacters": 22,
+        "prefixTokens": 1504,
+        "sensitive": false,
+        "shellRequired": false,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0,
+        "cleanTurns": 0,
+        "sinceSwitch": null,
+        "lastLatencyMs": null,
+        "retryableModel": "google/gemini-4-fixture",
+        "toolCallModels": []
+      },
+      "advice": {
+        "model": "mock-economy/economy",
+        "effort": "low",
+        "confidence": 0.7,
+        "reason": "routine work"
+      },
+      "active": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium"
+      },
+      "decision": {
+        "model": "mock-economy/economy",
+        "effort": "low",
+        "rule": "provider_failover",
+        "candidateRule": "provider_failover",
+        "stop": false,
+        "stay": {
+          "model": "google/gemini-4-fixture",
+          "effort": "medium",
+          "prefixTokens": 1504,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1504,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.003008,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.017408
+          },
+          "outputUsdPerMillion": 12
+        },
+        "switch": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1504,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1504,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0004963200000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.00134832
+          },
+          "outputUsdPerMillion": 0.71
+        },
+        "selected": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1504,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1504,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0004963200000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.00134832
+          },
+          "outputUsdPerMillion": 0.71
+        }
+      },
+      "context": "Pi-managed session history",
+      "switchContextLoss": "Pi projects prior tools for destination provider and omits incompatible thinking blocks",
+      "contextObservation": {
+        "cacheEpoch": 0,
+        "compacted": false,
+        "priorThinkingByModel": {},
+        "encoded": {
+          "format": "messages",
+          "items": 2,
+          "thinking": 0,
+          "toolCalls": 0
+        }
+      },
+      "effectiveModel": "mock-economy/economy",
+      "effectiveEffort": "low",
+      "actual": {
+        "type": "usage",
+        "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+        "mode": "Best",
+        "phase": "parent",
+        "decisionId": "96bed186-af92-419d-9232-f1e0c7a770b7:2",
+        "model": "mock-economy/economy",
+        "elapsedMs": 0,
+        "stopReason": "toolUse",
+        "failure": null,
+        "usage": {
+          "input": 1500,
+          "output": 80,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cacheWrite1h": null,
+          "reasoning": null,
+          "usd": {
+            "uncachedInput": 0.001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0002,
+            "total": 0.0012000000000000001
+          }
+        }
+      },
+      "requestAttempts": 1,
+      "callOutcome": "toolUse",
+      "pinnedEstimate": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium",
+        "prefixTokens": 1504,
+        "cacheReason": "no_prior_request",
+        "cacheAgeMs": null,
+        "cacheTtlSeconds": 300,
+        "usage": {
+          "input": 1504,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1200
+        },
+        "usd": {
+          "uncachedInput": 0.003008,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0.0144,
+          "total": 0.017408
+        },
+        "outputUsdPerMillion": 12
+      },
+      "encodedPayloadTokensApprox": 43,
+      "estimateDelta": {
+        "inputTokens": -4,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": -1120,
+        "inputUsd": 0.00050368,
+        "outputUsd": -0.000652,
+        "usd": -0.00014831999999999996
+      },
+      "observedSignals": {
+        "cleanTurns": 1,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0
+      },
+      "taskOutcome": "tool_history_stop"
+    },
+    {
+      "id": "96bed186-af92-419d-9232-f1e0c7a770b7:3",
+      "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+      "phase": "parent",
+      "mode": "Best",
+      "timestamp": 1797098493232,
+      "policyVersion": "1.1.0",
+      "policyHash": "53f5493de2b2dee48bd5c15005d0741a6eb6852475938d98940c5a420fe1c1b0",
+      "engine": "rules",
+      "features": {
+        "phase": "parent",
+        "turn": 2,
+        "taskCharacters": 22,
+        "prefixTokens": 1621,
+        "sensitive": false,
+        "shellRequired": true,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0,
+        "cleanTurns": 1,
+        "sinceSwitch": 0,
+        "lastLatencyMs": 0,
+        "retryableModel": null,
+        "toolCallModels": [
+          "mock-economy/economy"
+        ]
+      },
+      "advice": {
+        "model": "mock-economy/economy",
+        "effort": "low",
+        "confidence": 0.7,
+        "reason": "routine work"
+      },
+      "active": {
+        "model": "mock-economy/economy",
+        "effort": "low"
+      },
+      "decision": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium",
+        "rule": "tool_history_blocked",
+        "candidateRule": "shell_floor",
+        "stop": true,
+        "stay": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1621,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": 4,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1621,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0005349300000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.0013869300000000002
+          },
+          "outputUsdPerMillion": 0.71
+        },
+        "switch": {
+          "model": "google/gemini-4-fixture",
+          "effort": "medium",
+          "prefixTokens": 1621,
+          "cacheReason": "model_switch",
+          "cacheAgeMs": 4,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1621,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.003242,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.017641999999999998
+          },
+          "outputUsdPerMillion": 12
+        },
+        "selected": {
+          "model": "google/gemini-4-fixture",
+          "effort": "medium",
+          "prefixTokens": 1621,
+          "cacheReason": "model_switch",
+          "cacheAgeMs": 4,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1621,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.003242,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.017641999999999998
+          },
+          "outputUsdPerMillion": 12
+        }
+      },
+      "context": "Pi-managed session history",
+      "switchContextLoss": "Pi projects prior tools for destination provider and omits incompatible thinking blocks",
+      "contextObservation": {
+        "cacheEpoch": 0,
+        "compacted": false,
+        "priorThinkingByModel": {}
+      },
+      "effectiveModel": null,
+      "effectiveEffort": null,
+      "actual": null,
+      "requestAttempts": 0,
+      "callOutcome": "blocked_by_tool_history",
+      "pinnedEstimate": {
+        "model": "google/gemini-4-fixture",
+        "effort": "medium",
+        "prefixTokens": 1621,
+        "cacheReason": "no_prior_request",
+        "cacheAgeMs": 4,
+        "cacheTtlSeconds": 300,
+        "usage": {
+          "input": 1621,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1200
+        },
+        "usd": {
+          "uncachedInput": 0.003242,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0.0144,
+          "total": 0.017641999999999998
+        },
+        "outputUsdPerMillion": 12
+      },
+      "observedSignals": {
+        "cleanTurns": 0,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0
+      },
+      "taskOutcome": "tool_history_stop"
+    }
+  ],
+  "receipt": {
+    "taskId": "96bed186-af92-419d-9232-f1e0c7a770b7",
+    "mode": "Best",
+    "outcome": "tool_history_stop",
+    "modelMix": {
+      "google/gemini-4-fixture": 1,
+      "mock-economy/economy": 1
+    },
+    "cachedInputTokens": 0,
+    "inputTokens": 1500,
+    "callsWithMissingUsage": 1,
+    "modelSwitches": 1,
+    "usd": 0.0012000000000000001,
+    "elapsedMs": 2029,
+    "cacheHitRate": 0,
+    "pinnedEstimateUsd": 0.003967999999999999,
+    "pinnedEstimateScope": "Observed parent calls repriced on baseline model. Child and compaction calls excluded."
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "fixture": "Scripted local providers with synthetic token usage",
+  "scenario": "outage",
+  "pi": "1.9.0",
+  "events": [
+    {
+      "timestamp": 1797098488402,
+      "mode": "Best",
+      "type": "plugin_loaded",
+      "version": "0.1.3",
+      "policyVersion": "1.1.0",
+      "policyHash": "a9c68de8d07fc96d89fe8cb9bf32ce2edd62ef3e284dd3d9a10ea6c29423a58e",
+      "engine": "rules",
+      "initialModel": "mock-frontier/frontier"
+    }
+  ],
+  "records": [
+    {
+      "id": "d7cbd985-d5c9-44a2-a77c-f97931956c10:1",
+      "taskId": "d7cbd985-d5c9-44a2-a77c-f97931956c10",
+      "phase": "parent",
+      "mode": "Best",
+      "timestamp": 1797098488407,
+      "policyVersion": "1.1.0",
+      "policyHash": "a9c68de8d07fc96d89fe8cb9bf32ce2edd62ef3e284dd3d9a10ea6c29423a58e",
+      "engine": "rules",
+      "features": {
+        "phase": "parent",
+        "turn": 0,
+        "taskCharacters": 22,
+        "prefixTokens": 1490,
+        "sensitive": false,
+        "shellRequired": false,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0,
+        "cleanTurns": 0,
+        "sinceSwitch": null,
+        "lastLatencyMs": null,
+        "retryableModel": null,
+        "toolCallModels": []
+      },
+      "advice": {
+        "model": "mock-frontier/frontier",
+        "effort": "medium",
+        "confidence": 0.75,
+        "reason": "initial repository diagnosis"
+      },
+      "active": {
+        "model": "mock-frontier/frontier",
+        "effort": "medium"
+      },
+      "decision": {
+        "model": "mock-frontier/frontier",
+        "effort": "medium",
+        "rule": "engine_advice",
+        "candidateRule": "engine_advice",
+        "stop": false,
+        "stay": {
+          "model": "mock-frontier/frontier",
+          "effort": "medium",
+          "prefixTokens": 1490,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1490,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.00298,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.01738
+          },
+          "outputUsdPerMillion": 12
+        },
+        "switch": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1490,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1490,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0004917000000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.0013437000000000002
+          },
+          "outputUsdPerMillion": 0.71
+        },
+        "selected": {
+          "model": "mock-frontier/frontier",
+          "effort": "medium",
+          "prefixTokens": 1490,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1490,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.00298,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.01738
+          },
+          "outputUsdPerMillion": 12
+        }
+      },
+      "context": "Pi-managed session history",
+      "switchContextLoss": null,
+      "contextObservation": {
+        "cacheEpoch": 0,
+        "compacted": false,
+        "priorThinkingByModel": {},
+        "encoded": {
+          "format": "messages",
+          "items": 2,
+          "thinking": 0,
+          "toolCalls": 0
+        }
+      },
+      "effectiveModel": "mock-frontier/frontier",
+      "effectiveEffort": "medium",
+      "actual": {
+        "type": "usage",
+        "taskId": "d7cbd985-d5c9-44a2-a77c-f97931956c10",
+        "mode": "Best",
+        "phase": "parent",
+        "decisionId": "d7cbd985-d5c9-44a2-a77c-f97931956c10:1",
+        "model": "mock-frontier/frontier",
+        "elapsedMs": 1,
+        "stopReason": "error",
+        "failure": "provider_unavailable",
+        "usage": null
+      },
+      "requestAttempts": 1,
+      "callOutcome": "error",
+      "pinnedEstimate": {
+        "model": "mock-frontier/frontier",
+        "effort": "medium",
+        "prefixTokens": 1490,
+        "cacheReason": "no_prior_request",
+        "cacheAgeMs": null,
+        "cacheTtlSeconds": 300,
+        "usage": {
+          "input": 1490,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1200
+        },
+        "usd": {
+          "uncachedInput": 0.00298,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0.0144,
+          "total": 0.01738
+        },
+        "outputUsdPerMillion": 12
+      },
+      "encodedPayloadTokensApprox": 44,
+      "observedSignals": {
+        "cleanTurns": 0,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0
+      },
+      "taskOutcome": "agent_finished"
+    },
+    {
+      "id": "d7cbd985-d5c9-44a2-a77c-f97931956c10:2",
+      "taskId": "d7cbd985-d5c9-44a2-a77c-f97931956c10",
+      "phase": "parent",
+      "mode": "Best",
+      "timestamp": 1797098490438,
+      "policyVersion": "1.1.0",
+      "policyHash": "a9c68de8d07fc96d89fe8cb9bf32ce2edd62ef3e284dd3d9a10ea6c29423a58e",
+      "engine": "rules",
+      "features": {
+        "phase": "parent",
+        "turn": 1,
+        "taskCharacters": 22,
+        "prefixTokens": 1504,
+        "sensitive": false,
+        "shellRequired": false,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0,
+        "cleanTurns": 0,
+        "sinceSwitch": null,
+        "lastLatencyMs": null,
+        "retryableModel": "mock-frontier/frontier",
+        "toolCallModels": []
+      },
+      "advice": {
+        "model": "mock-economy/economy",
+        "effort": "low",
+        "confidence": 0.7,
+        "reason": "routine work"
+      },
+      "active": {
+        "model": "mock-frontier/frontier",
+        "effort": "medium"
+      },
+      "decision": {
+        "model": "mock-economy/economy",
+        "effort": "low",
+        "rule": "provider_failover",
+        "candidateRule": "provider_failover",
+        "stop": false,
+        "stay": {
+          "model": "mock-frontier/frontier",
+          "effort": "medium",
+          "prefixTokens": 1504,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 300,
+          "usage": {
+            "input": 1504,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.003008,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0144,
+            "total": 0.017408
+          },
+          "outputUsdPerMillion": 12
+        },
+        "switch": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1504,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1504,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0004963200000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.00134832
+          },
+          "outputUsdPerMillion": 0.71
+        },
+        "selected": {
+          "model": "mock-economy/economy",
+          "effort": "low",
+          "prefixTokens": 1504,
+          "cacheReason": "no_prior_request",
+          "cacheAgeMs": null,
+          "cacheTtlSeconds": 7200,
+          "usage": {
+            "input": 1504,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 1200
+          },
+          "usd": {
+            "uncachedInput": 0.0004963200000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.000852,
+            "total": 0.00134832
+          },
+          "outputUsdPerMillion": 0.71
+        }
+      },
+      "context": "Pi-managed session history",
+      "switchContextLoss": "Pi projects prior tools for destination provider and omits incompatible thinking blocks",
+      "contextObservation": {
+        "cacheEpoch": 0,
+        "compacted": false,
+        "priorThinkingByModel": {},
+        "encoded": {
+          "format": "messages",
+          "items": 2,
+          "thinking": 0,
+          "toolCalls": 0
+        }
+      },
+      "effectiveModel": "mock-economy/economy",
+      "effectiveEffort": "low",
+      "actual": {
+        "type": "usage",
+        "taskId": "d7cbd985-d5c9-44a2-a77c-f97931956c10",
+        "mode": "Best",
+        "phase": "parent",
+        "decisionId": "d7cbd985-d5c9-44a2-a77c-f97931956c10:2",
+        "model": "mock-economy/economy",
+        "elapsedMs": 0,
+        "stopReason": "stop",
+        "failure": null,
+        "usage": {
+          "input": 1500,
+          "output": 80,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cacheWrite1h": null,
+          "reasoning": null,
+          "usd": {
+            "uncachedInput": 0.001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "output": 0.0002,
+            "total": 0.0012000000000000001
+          }
+        }
+      },
+      "requestAttempts": 1,
+      "callOutcome": "stop",
+      "pinnedEstimate": {
+        "model": "mock-frontier/frontier",
+        "effort": "medium",
+        "prefixTokens": 1504,
+        "cacheReason": "no_prior_request",
+        "cacheAgeMs": null,
+        "cacheTtlSeconds": 300,
+        "usage": {
+          "input": 1504,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1200
+        },
+        "usd": {
+          "uncachedInput": 0.003008,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0.0144,
+          "total": 0.017408
+        },
+        "outputUsdPerMillion": 12
+      },
+      "encodedPayloadTokensApprox": 43,
+      "estimateDelta": {
+        "inputTokens": -4,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": -1120,
+        "inputUsd": 0.00050368,
+        "outputUsd": -0.000652,
+        "usd": -0.00014831999999999996
+      },
+      "observedSignals": {
+        "cleanTurns": 1,
+        "failedCommands": 0,
+        "failedTests": 0,
+        "repeatedEdits": 0
+      },
+      "taskOutcome": "agent_finished"
+    }
+  ],
+  "receipt": {
+    "taskId": "d7cbd985-d5c9-44a2-a77c-f97931956c10",
+    "mode": "Best",
+    "outcome": "agent_finished",
+    "modelMix": {
+      "mock-frontier/frontier": 1,
+      "mock-economy/economy": 1
+    },
+    "cachedInputTokens": 0,
+    "inputTokens": 1500,
+    "callsWithMissingUsage": 1,
+    "modelSwitches": 1,
+    "usd": 0.0012000000000000001,
+    "elapsedMs": 2040,
+    "cacheHitRate": 0,
+    "pinnedEstimateUsd": 0.003967999999999999,
+    "pinnedEstimateScope": "Observed parent calls repriced on baseline model. Child and compaction calls excluded."
+  }
+}

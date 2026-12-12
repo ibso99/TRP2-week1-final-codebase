@@ -1,0 +1,45 @@
+{
+  "kind": "Harbor configuration and adapter command checks using a local fixture",
+  "harbor_version": "0.28.0",
+  "pi_version": "1.9.0",
+  "case": "copperroute__duration-1",
+  "configurations": {
+    "A": {
+      "model": "google/gemini-4-hydrogen",
+      "provider_key_names": [
+        "GEMINI_API_KEY"
+      ],
+      "provider_hosts": [
+        "generativelanguage.googleapis.com"
+      ],
+      "sandbox": "docker"
+    },
+    "B": {
+      "model": "groq/openai/gpt-oss-120b",
+      "provider_key_names": [
+        "GROQ_API_KEY"
+      ],
+      "provider_hosts": [
+        "api.groq.com"
+      ],
+      "sandbox": "docker"
+    },
+    "Best": {
+      "model": "google/gemini-4-hydrogen",
+      "provider_key_names": [
+        "GEMINI_API_KEY",
+        "GROQ_API_KEY"
+      ],
+      "provider_hosts": [
+        "generativelanguage.googleapis.com",
+        "api.groq.com"
+      ],
+      "sandbox": "docker"
+    }
+  },
+  "verifier_rewards": {
+    "original_fixture": 0,
+    "reference_correction": 1
+  },
+  "live_provider_requests": 0
+}

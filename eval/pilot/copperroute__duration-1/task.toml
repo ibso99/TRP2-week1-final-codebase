@@ -1,0 +1,7 @@
+version = "1.0"
+
+[agent]
+timeout_sec = 300
+
+[verifier]
+timeout_sec = 60

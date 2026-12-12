@@ -1,0 +1,56 @@
+{
+  "version": "1.1.0",
+  "currency": "USD",
+  "baseline": "google/gemini-3.1-pro-preview",
+  "economy": "groq/openai/gpt-oss-120b",
+  "models": {
+    "google/gemini-3.1-pro-preview": {
+      "tier": "frontier",
+      "effort": "medium",
+      "escalatedEffort": "high",
+      "input": 2,
+      "cacheRead": 0.2,
+      "cacheWrite": null,
+      "output": 12,
+      "cacheTtlSeconds": 300,
+      "minimumCacheTokens": 4096,
+      "expectedLatencyMs": 18000,
+      "longContext": {
+        "aboveInputTokens": 200000,
+        "input": 4,
+        "cacheRead": 0.4,
+        "output": 18
+      }
+    },
+    "groq/openai/gpt-oss-120b": {
+      "tier": "economy",
+      "effort": "low",
+      "escalatedEffort": "medium",
+      "input": 0.33,
+      "cacheRead": 0.17,
+      "cacheWrite": null,
+      "output": 0.71,
+      "cacheTtlSeconds": 7200,
+      "minimumCacheTokens": 1024,
+      "expectedLatencyMs": 9000
+    }
+  },
+  "taskCostCeilingUsd": 8,
+  "targetCallLatencyMs": 20000,
+  "forecastOutputTokens": 1200,
+  "maxWarmSwitchPremiumUsd": 0,
+  "minStableTurnsAfterSwitch": 2,
+  "stepDownAfterCleanTurns": 2,
+  "failedCommandsToEscalate": 1,
+  "failedTestsToEscalate": 1,
+  "repeatedEditsToEscalate": 2,
+  "sensitivePaths": [
+    "payments",
+    "auth"
+  ],
+  "subtask": {
+    "maxSpecCharacters": 12000,
+    "maxOutputTokens": 1600,
+    "maxCallsPerTask": 3
+  }
+}

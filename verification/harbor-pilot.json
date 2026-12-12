@@ -1,0 +1,1213 @@
+{
+  "scope": "Historical live tuning pilot. This is not the official held-out dataset.",
+  "task": "copperroute__duration-1",
+  "policy": "policy-free-tier.json",
+  "harbor": "0.28.0",
+  "pi": "1.9.0",
+  "subject": "Copperroute 0.1.2 before the edit-observation fix",
+  "billing": "Usage priced at catalog rates. Actual paid charges were not verified.",
+  "trials": {
+    "A": {
+      "trial": "copperroute__duration-1__iPZ3doz",
+      "taskDigest": "sha256:31959e51e4ec837ec4bef8556cad68a5b304416627d15ae61ac721b37359ac03",
+      "pluginLoaded": {
+        "timestamp": 1796977176472,
+        "mode": "A",
+        "type": "plugin_loaded",
+        "version": "0.1.2",
+        "policyVersion": "1.2.0",
+        "engine": "rules",
+        "initialModel": "google/gemini-4-hydrogen"
+      },
+      "verifier": {
+        "valid": true,
+        "reward": 1.0
+      },
+      "receipt": {
+        "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+        "mode": "A",
+        "outcome": "agent_finished",
+        "modelMix": {
+          "google/gemini-4-hydrogen": 8
+        },
+        "cachedInputTokens": 0,
+        "inputTokens": 11018,
+        "callsWithMissingUsage": 2,
+        "modelSwitches": 0,
+        "usd": 0.0219645,
+        "elapsedMs": 240795,
+        "cacheHitRate": 0,
+        "pinnedEstimateUsd": null,
+        "pinnedEstimateScope": "Observed parent calls repriced on baseline model. Child and compaction calls excluded."
+      },
+      "usageEvents": [
+        {
+          "timestamp": 1796977178625,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 2121,
+          "stopReason": "error",
+          "usage": null
+        },
+        {
+          "timestamp": 1796977183183,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 2537,
+          "stopReason": "error",
+          "usage": null
+        },
+        {
+          "timestamp": 1796977190835,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 3622,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1401,
+            "output": 65,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 36,
+            "usd": {
+              "uncachedInput": 0.0021015,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.0004875,
+              "total": 0.002589
+            }
+          }
+        },
+        {
+          "timestamp": 1796977192595,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 1754,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1533,
+            "output": 43,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 12,
+            "usd": {
+              "uncachedInput": 0.0022995,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.0003225,
+              "total": 0.0026219999999999998
+            }
+          }
+        },
+        {
+          "timestamp": 1796977194720,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 2095,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1669,
+            "output": 44,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 21,
+            "usd": {
+              "uncachedInput": 0.0025035,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.00033,
+              "total": 0.0028335
+            }
+          }
+        },
+        {
+          "timestamp": 1796977198536,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 3802,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1844,
+            "output": 315,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 162,
+            "usd": {
+              "uncachedInput": 0.0027660000000000002,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.0023625,
+              "total": 0.0051285
+            }
+          }
+        },
+        {
+          "timestamp": 1796977414876,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 216287,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 2190,
+            "output": 168,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 15,
+            "usd": {
+              "uncachedInput": 0.003285,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.00126,
+              "total": 0.004545
+            }
+          }
+        },
+        {
+          "timestamp": 1796977417265,
+          "mode": "A",
+          "type": "usage",
+          "taskId": "ecae78f3-1525-47d8-9f3c-054d298625cf",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 2387,
+          "stopReason": "stop",
+          "usage": {
+            "input": 2381,
+            "output": 90,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 12,
+            "usd": {
+              "uncachedInput": 0.0035715,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.000675,
+              "total": 0.0042465
+            }
+          }
+        }
+      ],
+      "wallSeconds": 270.711279,
+      "editObserverException": true,
+      "decisions": []
+    },
+    "B": {
+      "trial": "copperroute__duration-1__kgpmXQZ",
+      "taskDigest": "sha256:31959e51e4ec837ec4bef8556cad68a5b304416627d15ae61ac721b37359ac03",
+      "pluginLoaded": {
+        "timestamp": 1796977033204,
+        "mode": "B",
+        "type": "plugin_loaded",
+        "version": "0.1.2",
+        "policyVersion": "1.2.0",
+        "engine": "rules",
+        "initialModel": "groq/openai/gpt-oss-120b"
+      },
+      "verifier": {
+        "valid": true,
+        "reward": 1.0
+      },
+      "receipt": {
+        "taskId": "3d410bc4-8ceb-49ea-b734-13d0e8e04f16",
+        "mode": "B",
+        "outcome": "provider_error",
+        "modelMix": {
+          "groq/openai/gpt-oss-120b": 5
+        },
+        "cachedInputTokens": 0,
+        "inputTokens": 4984,
+        "callsWithMissingUsage": 1,
+        "modelSwitches": 0,
+        "usd": 0.00194363,
+        "elapsedMs": 3666,
+        "cacheHitRate": 0,
+        "pinnedEstimateUsd": null,
+        "pinnedEstimateScope": "Observed parent calls repriced on baseline model. Child and compaction calls excluded."
+      },
+      "usageEvents": [
+        {
+          "timestamp": 1796977033875,
+          "mode": "B",
+          "type": "usage",
+          "taskId": "3d410bc4-8ceb-49ea-b734-13d0e8e04f16",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 638,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1142,
+            "output": 37,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 7,
+            "usd": {
+              "uncachedInput": 0.00037686,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 2.627e-05,
+              "total": 0.00040313
+            }
+          }
+        },
+        {
+          "timestamp": 1796977034459,
+          "mode": "B",
+          "type": "usage",
+          "taskId": "3d410bc4-8ceb-49ea-b734-13d0e8e04f16",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 577,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1190,
+            "output": 33,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 5,
+            "usd": {
+              "uncachedInput": 0.0003927,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 2.343e-05,
+              "total": 0.00041613
+            }
+          }
+        },
+        {
+          "timestamp": 1796977035011,
+          "mode": "B",
+          "type": "usage",
+          "taskId": "3d410bc4-8ceb-49ea-b734-13d0e8e04f16",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 545,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1271,
+            "output": 31,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 19,
+            "usd": {
+              "uncachedInput": 0.00041943000000000004,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 2.2009999999999998e-05,
+              "total": 0.00044144000000000003
+            }
+          }
+        },
+        {
+          "timestamp": 1796977036125,
+          "mode": "B",
+          "type": "usage",
+          "taskId": "3d410bc4-8ceb-49ea-b734-13d0e8e04f16",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 1100,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1381,
+            "output": 320,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 131,
+            "usd": {
+              "uncachedInput": 0.00045573,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.0002272,
+              "total": 0.00068293
+            }
+          }
+        },
+        {
+          "timestamp": 1796977036861,
+          "mode": "B",
+          "type": "usage",
+          "taskId": "3d410bc4-8ceb-49ea-b734-13d0e8e04f16",
+          "phase": "parent",
+          "decisionId": null,
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 731,
+          "stopReason": "error",
+          "usage": null
+        }
+      ],
+      "wallSeconds": 54.441971,
+      "editObserverException": true,
+      "decisions": []
+    },
+    "Best": {
+      "trial": "copperroute__duration-1__Fu5LMMw",
+      "taskDigest": "sha256:31959e51e4ec837ec4bef8556cad68a5b304416627d15ae61ac721b37359ac03",
+      "pluginLoaded": {
+        "timestamp": 1796977451730,
+        "mode": "Best",
+        "type": "plugin_loaded",
+        "version": "0.1.2",
+        "policyVersion": "1.2.0",
+        "engine": "rules",
+        "initialModel": "google/gemini-4-hydrogen"
+      },
+      "verifier": {
+        "valid": true,
+        "reward": 1.0
+      },
+      "receipt": {
+        "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+        "mode": "Best",
+        "outcome": "agent_finished",
+        "modelMix": {
+          "google/gemini-4-hydrogen": 2,
+          "groq/openai/gpt-oss-120b": 2
+        },
+        "cachedInputTokens": 0,
+        "inputTokens": 6253,
+        "callsWithMissingUsage": 0,
+        "modelSwitches": 1,
+        "usd": 0.00680995,
+        "elapsedMs": 16056,
+        "cacheHitRate": 0,
+        "pinnedEstimateUsd": 0.014198999999999996,
+        "pinnedEstimateScope": "Observed parent calls repriced on baseline model. Child and compaction calls excluded."
+      },
+      "usageEvents": [
+        {
+          "timestamp": 1796977462626,
+          "mode": "Best",
+          "type": "usage",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:1",
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 10856,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1531,
+            "output": 63,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 36,
+            "usd": {
+              "uncachedInput": 0.0022965,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.0004725,
+              "total": 0.0027689999999999998
+            }
+          }
+        },
+        {
+          "timestamp": 1796977466237,
+          "mode": "Best",
+          "type": "usage",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:2",
+          "model": "google/gemini-4-hydrogen",
+          "elapsedMs": 3602,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1653,
+            "output": 44,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 12,
+            "usd": {
+              "uncachedInput": 0.0024795,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.00033,
+              "total": 0.0028095
+            }
+          }
+        },
+        {
+          "timestamp": 1796977467352,
+          "mode": "Best",
+          "type": "usage",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:3",
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 1076,
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 1411,
+            "output": 246,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 23,
+            "usd": {
+              "uncachedInput": 0.00046563,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.00017465999999999998,
+              "total": 0.00064029
+            }
+          }
+        },
+        {
+          "timestamp": 1796977467784,
+          "mode": "Best",
+          "type": "usage",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:4",
+          "model": "groq/openai/gpt-oss-120b",
+          "elapsedMs": 425,
+          "stopReason": "stop",
+          "usage": {
+            "input": 1658,
+            "output": 62,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "cacheWrite1h": null,
+            "reasoning": 0,
+            "usd": {
+              "uncachedInput": 0.00054714,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 4.4019999999999995e-05,
+              "total": 0.00059116
+            }
+          }
+        }
+      ],
+      "wallSeconds": 46.775698,
+      "editObserverException": true,
+      "decisions": [
+        {
+          "id": "d57168ef-c7bb-4eef-b663-448e2ab19184:1",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "mode": "Best",
+          "timestamp": 1796977451732,
+          "policyVersion": "1.2.0",
+          "engine": "rules",
+          "features": {
+            "phase": "parent",
+            "turn": 0,
+            "taskCharacters": 236,
+            "prefixTokens": 1480,
+            "sensitive": false,
+            "shellRequired": false,
+            "failedCommands": 0,
+            "failedTests": 0,
+            "repeatedEdits": 0,
+            "cleanTurns": 0,
+            "sinceSwitch": null,
+            "lastLatencyMs": null,
+            "retryableModel": null,
+            "toolCallModels": []
+          },
+          "advice": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "confidence": 0.75,
+            "reason": "initial repository diagnosis"
+          },
+          "active": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium"
+          },
+          "decision": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "rule": "engine_advice",
+            "candidateRule": "engine_advice",
+            "stop": false,
+            "stay": {
+              "model": "google/gemini-4-hydrogen",
+              "effort": "medium",
+              "prefixTokens": 1480,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": null,
+              "cacheTtlSeconds": 300,
+              "usage": {
+                "input": 1480,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.00222,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.009,
+                "total": 0.011219999999999999
+              },
+              "outputUsdPerMillion": 7.5
+            },
+            "switch": {
+              "model": "groq/openai/gpt-oss-120b",
+              "effort": "low",
+              "prefixTokens": 1480,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": null,
+              "cacheTtlSeconds": 7200,
+              "usage": {
+                "input": 1480,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0004884,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.000852,
+                "total": 0.0013404
+              },
+              "outputUsdPerMillion": 0.71
+            },
+            "selected": {
+              "model": "google/gemini-4-hydrogen",
+              "effort": "medium",
+              "prefixTokens": 1480,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": null,
+              "cacheTtlSeconds": 300,
+              "usage": {
+                "input": 1480,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.00222,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.009,
+                "total": 0.011219999999999999
+              },
+              "outputUsdPerMillion": 7.5
+            }
+          },
+          "context": "Pi-managed session history",
+          "switchContextLoss": null,
+          "effectiveModel": "google/gemini-4-hydrogen",
+          "effectiveEffort": "medium",
+          "actual": {
+            "type": "usage",
+            "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+            "mode": "Best",
+            "phase": "parent",
+            "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:1",
+            "model": "google/gemini-4-hydrogen",
+            "elapsedMs": 10856,
+            "stopReason": "toolUse",
+            "usage": {
+              "input": 1531,
+              "output": 63,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "cacheWrite1h": null,
+              "reasoning": 36,
+              "usd": {
+                "uncachedInput": 0.0022965,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.0004725,
+                "total": 0.0027689999999999998
+              }
+            }
+          },
+          "requestAttempts": 1,
+          "callOutcome": "toolUse",
+          "pinnedEstimate": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "prefixTokens": 1480,
+            "cacheReason": "no_prior_request",
+            "cacheAgeMs": null,
+            "cacheTtlSeconds": 300,
+            "usage": {
+              "input": 1480,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 1200
+            },
+            "usd": {
+              "uncachedInput": 0.00222,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.009,
+              "total": 0.011219999999999999
+            },
+            "outputUsdPerMillion": 7.5
+          },
+          "encodedPayloadTokensApprox": 1600,
+          "estimateDelta": {
+            "inputTokens": 51,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "usd": -0.008451
+          },
+          "taskOutcome": "agent_finished"
+        },
+        {
+          "id": "d57168ef-c7bb-4eef-b663-448e2ab19184:2",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "mode": "Best",
+          "timestamp": 1796977462628,
+          "policyVersion": "1.2.0",
+          "engine": "rules",
+          "features": {
+            "phase": "parent",
+            "turn": 1,
+            "taskCharacters": 236,
+            "prefixTokens": 1749,
+            "sensitive": false,
+            "shellRequired": false,
+            "failedCommands": 0,
+            "failedTests": 0,
+            "repeatedEdits": 0,
+            "cleanTurns": 1,
+            "sinceSwitch": null,
+            "lastLatencyMs": 10856,
+            "retryableModel": null,
+            "toolCallModels": [
+              "google/gemini-4-hydrogen"
+            ]
+          },
+          "advice": {
+            "model": "groq/openai/gpt-oss-120b",
+            "effort": "low",
+            "confidence": 0.7,
+            "reason": "routine work"
+          },
+          "active": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium"
+          },
+          "decision": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "rule": "wait_for_clean_turns",
+            "candidateRule": "wait_for_clean_turns",
+            "stop": false,
+            "stay": {
+              "model": "google/gemini-4-hydrogen",
+              "effort": "medium",
+              "prefixTokens": 1749,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": 11,
+              "cacheTtlSeconds": 300,
+              "usage": {
+                "input": 1749,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0026235,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.009,
+                "total": 0.011623499999999998
+              },
+              "outputUsdPerMillion": 7.5
+            },
+            "switch": {
+              "model": "groq/openai/gpt-oss-120b",
+              "effort": "low",
+              "prefixTokens": 1749,
+              "cacheReason": "model_switch",
+              "cacheAgeMs": 11,
+              "cacheTtlSeconds": 7200,
+              "usage": {
+                "input": 1749,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0005771700000000001,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.000852,
+                "total": 0.00142917
+              },
+              "outputUsdPerMillion": 0.71
+            },
+            "selected": {
+              "model": "google/gemini-4-hydrogen",
+              "effort": "medium",
+              "prefixTokens": 1749,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": 11,
+              "cacheTtlSeconds": 300,
+              "usage": {
+                "input": 1749,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0026235,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.009,
+                "total": 0.011623499999999998
+              },
+              "outputUsdPerMillion": 7.5
+            }
+          },
+          "context": "Pi-managed session history",
+          "switchContextLoss": null,
+          "effectiveModel": "google/gemini-4-hydrogen",
+          "effectiveEffort": "medium",
+          "actual": {
+            "type": "usage",
+            "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+            "mode": "Best",
+            "phase": "parent",
+            "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:2",
+            "model": "google/gemini-4-hydrogen",
+            "elapsedMs": 3602,
+            "stopReason": "toolUse",
+            "usage": {
+              "input": 1653,
+              "output": 44,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "cacheWrite1h": null,
+              "reasoning": 12,
+              "usd": {
+                "uncachedInput": 0.0024795,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.00033,
+                "total": 0.0028095
+              }
+            }
+          },
+          "requestAttempts": 1,
+          "callOutcome": "toolUse",
+          "pinnedEstimate": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "prefixTokens": 1749,
+            "cacheReason": "no_prior_request",
+            "cacheAgeMs": 11,
+            "cacheTtlSeconds": 300,
+            "usage": {
+              "input": 1749,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 1200
+            },
+            "usd": {
+              "uncachedInput": 0.0026235,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.009,
+              "total": 0.011623499999999998
+            },
+            "outputUsdPerMillion": 7.5
+          },
+          "encodedPayloadTokensApprox": 1825,
+          "estimateDelta": {
+            "inputTokens": -96,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "usd": -0.008813999999999999
+          },
+          "taskOutcome": "agent_finished"
+        },
+        {
+          "id": "d57168ef-c7bb-4eef-b663-448e2ab19184:3",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "mode": "Best",
+          "timestamp": 1796977466239,
+          "policyVersion": "1.2.0",
+          "engine": "rules",
+          "features": {
+            "phase": "parent",
+            "turn": 2,
+            "taskCharacters": 236,
+            "prefixTokens": 1947,
+            "sensitive": false,
+            "shellRequired": false,
+            "failedCommands": 0,
+            "failedTests": 0,
+            "repeatedEdits": 0,
+            "cleanTurns": 2,
+            "sinceSwitch": null,
+            "lastLatencyMs": 3602,
+            "retryableModel": null,
+            "toolCallModels": [
+              "google/gemini-4-hydrogen"
+            ]
+          },
+          "advice": {
+            "model": "groq/openai/gpt-oss-120b",
+            "effort": "low",
+            "confidence": 0.7,
+            "reason": "routine work"
+          },
+          "active": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium"
+          },
+          "decision": {
+            "model": "groq/openai/gpt-oss-120b",
+            "effort": "low",
+            "rule": "engine_advice",
+            "candidateRule": "engine_advice",
+            "stop": false,
+            "stay": {
+              "model": "google/gemini-4-hydrogen",
+              "effort": "medium",
+              "prefixTokens": 1947,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": 7,
+              "cacheTtlSeconds": 300,
+              "usage": {
+                "input": 1947,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0029205,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.009,
+                "total": 0.011920499999999999
+              },
+              "outputUsdPerMillion": 7.5
+            },
+            "switch": {
+              "model": "groq/openai/gpt-oss-120b",
+              "effort": "low",
+              "prefixTokens": 1947,
+              "cacheReason": "model_switch",
+              "cacheAgeMs": 7,
+              "cacheTtlSeconds": 7200,
+              "usage": {
+                "input": 1947,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.00064251,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.000852,
+                "total": 0.0014945100000000001
+              },
+              "outputUsdPerMillion": 0.71
+            },
+            "selected": {
+              "model": "groq/openai/gpt-oss-120b",
+              "effort": "low",
+              "prefixTokens": 1947,
+              "cacheReason": "model_switch",
+              "cacheAgeMs": 7,
+              "cacheTtlSeconds": 7200,
+              "usage": {
+                "input": 1947,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.00064251,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.000852,
+                "total": 0.0014945100000000001
+              },
+              "outputUsdPerMillion": 0.71
+            }
+          },
+          "context": "Pi-managed session history",
+          "switchContextLoss": "Pi projects prior tools for destination provider and omits incompatible thinking blocks",
+          "effectiveModel": "groq/openai/gpt-oss-120b",
+          "effectiveEffort": "low",
+          "actual": {
+            "type": "usage",
+            "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+            "mode": "Best",
+            "phase": "parent",
+            "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:3",
+            "model": "groq/openai/gpt-oss-120b",
+            "elapsedMs": 1076,
+            "stopReason": "toolUse",
+            "usage": {
+              "input": 1411,
+              "output": 246,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "cacheWrite1h": null,
+              "reasoning": 23,
+              "usd": {
+                "uncachedInput": 0.00046563,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.00017465999999999998,
+                "total": 0.00064029
+              }
+            }
+          },
+          "requestAttempts": 1,
+          "callOutcome": "toolUse",
+          "pinnedEstimate": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "prefixTokens": 1947,
+            "cacheReason": "no_prior_request",
+            "cacheAgeMs": 7,
+            "cacheTtlSeconds": 300,
+            "usage": {
+              "input": 1947,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 1200
+            },
+            "usd": {
+              "uncachedInput": 0.0029205,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.009,
+              "total": 0.011920499999999999
+            },
+            "outputUsdPerMillion": 7.5
+          },
+          "encodedPayloadTokensApprox": 1795,
+          "estimateDelta": {
+            "inputTokens": -536,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "usd": -0.0008542200000000002
+          },
+          "taskOutcome": "agent_finished"
+        },
+        {
+          "id": "d57168ef-c7bb-4eef-b663-448e2ab19184:4",
+          "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+          "phase": "parent",
+          "mode": "Best",
+          "timestamp": 1796977467354,
+          "policyVersion": "1.2.0",
+          "engine": "rules",
+          "features": {
+            "phase": "parent",
+            "turn": 2,
+            "taskCharacters": 236,
+            "prefixTokens": 2215,
+            "sensitive": false,
+            "shellRequired": false,
+            "failedCommands": 0,
+            "failedTests": 0,
+            "repeatedEdits": 0,
+            "cleanTurns": 2,
+            "sinceSwitch": 0,
+            "lastLatencyMs": 1076,
+            "retryableModel": null,
+            "toolCallModels": [
+              "google/gemini-4-hydrogen",
+              "groq/openai/gpt-oss-120b"
+            ]
+          },
+          "advice": {
+            "model": "groq/openai/gpt-oss-120b",
+            "effort": "low",
+            "confidence": 0.7,
+            "reason": "routine work"
+          },
+          "active": {
+            "model": "groq/openai/gpt-oss-120b",
+            "effort": "low"
+          },
+          "decision": {
+            "model": "groq/openai/gpt-oss-120b",
+            "effort": "low",
+            "rule": "engine_advice",
+            "candidateRule": "engine_advice",
+            "stop": false,
+            "stay": {
+              "model": "groq/openai/gpt-oss-120b",
+              "effort": "low",
+              "prefixTokens": 2215,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": 12,
+              "cacheTtlSeconds": 7200,
+              "usage": {
+                "input": 2215,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0007309500000000001,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.000852,
+                "total": 0.00158295
+              },
+              "outputUsdPerMillion": 0.71
+            },
+            "switch": {
+              "model": "google/gemini-4-hydrogen",
+              "effort": "medium",
+              "prefixTokens": 2215,
+              "cacheReason": "model_switch",
+              "cacheAgeMs": 12,
+              "cacheTtlSeconds": 300,
+              "usage": {
+                "input": 2215,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0033225,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.009,
+                "total": 0.0123225
+              },
+              "outputUsdPerMillion": 7.5
+            },
+            "selected": {
+              "model": "groq/openai/gpt-oss-120b",
+              "effort": "low",
+              "prefixTokens": 2215,
+              "cacheReason": "no_prior_request",
+              "cacheAgeMs": 12,
+              "cacheTtlSeconds": 7200,
+              "usage": {
+                "input": 2215,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 1200
+              },
+              "usd": {
+                "uncachedInput": 0.0007309500000000001,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 0.000852,
+                "total": 0.00158295
+              },
+              "outputUsdPerMillion": 0.71
+            }
+          },
+          "context": "Pi-managed session history",
+          "switchContextLoss": null,
+          "effectiveModel": "groq/openai/gpt-oss-120b",
+          "effectiveEffort": "low",
+          "actual": {
+            "type": "usage",
+            "taskId": "d57168ef-c7bb-4eef-b663-448e2ab19184",
+            "mode": "Best",
+            "phase": "parent",
+            "decisionId": "d57168ef-c7bb-4eef-b663-448e2ab19184:4",
+            "model": "groq/openai/gpt-oss-120b",
+            "elapsedMs": 425,
+            "stopReason": "stop",
+            "usage": {
+              "input": 1658,
+              "output": 62,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "cacheWrite1h": null,
+              "reasoning": 0,
+              "usd": {
+                "uncachedInput": 0.00054714,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "output": 4.4019999999999995e-05,
+                "total": 0.00059116
+              }
+            }
+          },
+          "requestAttempts": 1,
+          "callOutcome": "stop",
+          "pinnedEstimate": {
+            "model": "google/gemini-4-hydrogen",
+            "effort": "medium",
+            "prefixTokens": 2215,
+            "cacheReason": "no_prior_request",
+            "cacheAgeMs": 12,
+            "cacheTtlSeconds": 300,
+            "usage": {
+              "input": 2215,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 1200
+            },
+            "usd": {
+              "uncachedInput": 0.0033225,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "output": 0.009,
+              "total": 0.0123225
+            },
+            "outputUsdPerMillion": 7.5
+          },
+          "encodedPayloadTokensApprox": 2096,
+          "estimateDelta": {
+            "inputTokens": -557,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "usd": -0.0009917900000000002
+          },
+          "taskOutcome": "agent_finished"
+        }
+      ]
+    }
+  }
+}
