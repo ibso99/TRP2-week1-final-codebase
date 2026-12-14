@@ -23,3 +23,7 @@ After the runs, record each event once under the original definition and disclos
 ## Held-out infrastructure blocker
 
 Mode A reached Copier environment setup. Docker Hub registry requests failed with a connection timeout and, in a later Docker Desktop pull, a DNS lookup failure. These failures occurred during Docker image preparation. The logs do not establish an outcome for any held-out forecast.
+
+## FuseSoC follow-up
+
+Best switched to Groq after a Gemini 503. Groq rejected a `bash` call without a `command` before tool dispatch. The [benchmark notes](BENCHMARK_NOTES.md) link the recorded run and describe the later regression-tested recovery.

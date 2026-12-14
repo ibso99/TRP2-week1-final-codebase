@@ -12,10 +12,13 @@ const fixture = JSON.parse(readFileSync(join(base, "policy.json"), "utf8"))
 const scenario = process.argv.includes("--gemini-replay") ? "gemini-replay"
   : process.argv.includes("--outage") ? "outage"
   : process.argv.includes("--groq-null-read") ? "groq-null-read"
+  : process.argv.includes("--groq-shell-recovery") ? "groq-shell-recovery"
   : process.argv.includes("--repeated-edits") ? "repeated-edits" : "standard"
-const [provider, model] = scenario === "gemini-replay" ? ["google", "gemini-4-fixture"] : ["mock-frontier", "frontier"]
+const [provider, model] = scenario === "gemini-replay" ? ["google", "gemini-4-fixture"]
+  : scenario === "groq-shell-recovery" ? ["google", "gemini-3.5-flash-lite"] : ["mock-frontier", "frontier"]
 const baseline = `${provider}/${model}`
-const economy = scenario === "groq-null-read" ? "groq/openai/gpt-oss-120b" : "mock-economy/economy"
+const economy = ["groq-null-read", "groq-shell-recovery"].includes(scenario)
+  ? "groq/openai/gpt-oss-120b" : "mock-economy/economy"
 const policy = {
   ...fixture, baseline, economy,
   models: {
@@ -66,6 +69,19 @@ try {
     assert.deepEqual(actual, [baseline, baseline, economy, economy, economy])
     assert.deepEqual(parent.map(row => row.callOutcome), ["toolUse", "toolUse", "toolUse", "toolUse", "stop"])
     assert.equal(receipt.modelSwitches, 1)
+  } else if (scenario === "groq-shell-recovery") {
+    assert.deepEqual(actual, [baseline, economy, baseline, baseline])
+    assert.deepEqual(parent.map(row => row.callOutcome), ["error", "error", "toolUse", "stop"])
+    assert.equal(parent[1].decision.rule, "provider_failover")
+    assert.equal(parent[1].actual.failure, "tool_schema")
+    assert.equal(parent[2].decision.rule, "shell_floor")
+    assert.equal(receipt.modelSwitches, 2)
+    assert.equal(events.filter(event => event.type === "shell_schema_retry").length, 1)
+    const toolRuns = result.stdout.trim().split("\n").filter(line => line.startsWith("{"))
+      .map(line => JSON.parse(line)).filter(event => event.type === "tool_execution_end")
+    assert.equal(toolRuns.length, 1)
+    assert.equal(toolRuns[0].toolName, "bash")
+    assert.equal(toolRuns[0].isError, false)
   } else if (scenario === "repeated-edits") {
     assert.deepEqual(actual, [baseline, baseline, baseline])
     assert.equal(parent[1].features.repeatedEdits, 1)

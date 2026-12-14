@@ -4,6 +4,8 @@ import { transformMessages } from "../node_modules/@earendil-works/pi-ai/dist/ap
 
 export default function mock(pi) {
   let parentCalls = 0
+  const scenario = process.env.COPPERROUTE_SMOKE
+  const shellRecovery = scenario === "groq-shell-recovery"
   function streamSimple(model, context, options) {
     const stream = createAssistantMessageEventStream()
     const user = context.messages.filter(message => message.role === "user").at(-1)
@@ -14,8 +16,7 @@ export default function mock(pi) {
       assert.equal(getCurrentTools(context.messages).length, 0)
     }
     const call = fresh ? 0 : ++parentCalls
-    const scenario = process.env.COPPERROUTE_SMOKE
-    const outage = scenario === "outage" || scenario === "gemini-replay"
+    const outage = scenario === "outage" || scenario === "gemini-replay" || shellRecovery
     const edits = {
       1: ["write", { path: "ordinary.txt", content: "first" }],
       2: ["write", { path: "ordinary.txt", content: "second" }],
@@ -34,9 +35,11 @@ export default function mock(pi) {
       4: ["read", { path: "fixture.txt", offset: 2, limit: 1 }],
     }
     const tool = scenario === "gemini-replay" && call === 2 ? ["bash", { command: "ls -1" }]
+      : shellRecovery && call === 3 ? ["bash", { command: "echo recovered-shell-call" }]
       : outage ? null : scenario === "repeated-edits" ? edits[call]
       : scenario === "groq-null-read" ? rangeReads[call] : standardTools[call]
-    const stopReason = outage && call === 1 ? "error" : tool ? "toolUse" : "stop"
+    const shellError = shellRecovery && call === 2
+    const stopReason = outage && call === 1 || shellError ? "error" : tool ? "toolUse" : "stop"
     const response = {
       role: "assistant", api: model.api, model: model.id, provider: model.provider, timestamp: Date.now(),
       usage: {
@@ -52,7 +55,9 @@ export default function mock(pi) {
     }
     if (stopReason === "error") {
       response.content = []
-      response.errorMessage = "503 Service Unavailable"
+      response.errorMessage = shellError
+        ? "Tool call validation failed: tool call validation failed: parameters for tool bash did not match schema: errors: [missing properties: 'command']"
+        : "503 Service Unavailable"
       response.usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0,
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } }
     }
@@ -98,9 +103,9 @@ export default function mock(pi) {
     }).catch(error => stream.end({ ...response, stopReason: "error", errorMessage: String(error) }))
     return stream
   }
-  const frontier = process.env.COPPERROUTE_SMOKE === "gemini-replay"
-    ? ["google", "gemini-4-fixture"] : ["mock-frontier", "frontier"]
-  const economy = process.env.COPPERROUTE_SMOKE === "groq-null-read"
+  const frontier = scenario === "gemini-replay" ? ["google", "gemini-4-fixture"]
+    : shellRecovery ? ["google", "gemini-3.5-flash-lite"] : ["mock-frontier", "frontier"]
+  const economy = scenario === "groq-null-read" || shellRecovery
     ? ["groq", "openai/gpt-oss-120b"] : ["mock-economy", "economy"]
   for (const [provider, id] of [frontier, economy]) {
     pi.registerProvider(provider, {

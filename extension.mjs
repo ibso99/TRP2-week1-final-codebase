@@ -75,6 +75,7 @@ export default function copperroute(pi) {
       turns: 0, extraTokens: countTokens(prompt), childCalls: 0, spent: 0, baselineUsd: 0,
       rows: [], usage: [], current: null, results: [], edits: new Map(), error: null, lastLatencyMs: null,
       lastAttemptedModel: null, switches: 0, retryableModel: null, failoverUsed: false,
+      rejectedShellTool: null, shellSchemaRetryUsed: false,
       newUserPrompt: false,
     }
     baselineCache = null
@@ -346,6 +347,11 @@ export default function copperroute(pi) {
     if (event.outcome === "completed" && row?.features.shellRequired) task.shellRequired = false
     task.retryableModel = event.outcome === "error" && !isContextOverflow(message, ctx.model?.contextWindow ?? 0)
       && isRetryableAssistantError(message) ? model : null
+    task.rejectedShellTool = enabled && !task.shellSchemaRetryUsed && event.outcome === "error"
+      && model === policy.economy && message.provider === "groq"
+      ? /parameters for tool (bash|powershell) did not match schema: errors: \[missing properties: ['"]command['"]\]/i
+        .exec(message.errorMessage ?? "")?.[1] ?? null
+      : null
     updateSignals(task, task.results, event.outcome)
     if (row) row.observedSignals = { cleanTurns: task.cleanTurns, failedCommands: task.failedCommands,
       failedTests: task.failedTests, repeatedEdits: task.repeatedEdits }
@@ -359,6 +365,22 @@ export default function copperroute(pi) {
     if (task?.current && event.message.role === "assistant") {
       task.current.messageEndedAt = Date.now()
       task.current.effort = ctx.thinkingLevel ?? pi.getThinkingLevel()
+    }
+  })
+
+  pi.on("agent_before_settle", event => {
+    const tool = task?.rejectedShellTool
+    if (!enabled || !tool || event.outcome !== "error") return
+    task.rejectedShellTool = null
+    task.shellSchemaRetryUsed = true
+    task.shellRequired = true
+    system({ type: "shell_schema_retry", taskId: task.id, decisionId: task.rows.at(-1)?.id ?? null, tool })
+    return {
+      entries: [...event.entries, {
+        type: "custom_message", customType: "copperroute-shell-retry", display: false,
+        content: "The shell tool rejected the previous call because it was missing the command argument. Continue the original task and provide the command argument if a shell call is needed.",
+      }],
+      continue: true,
     }
   })
 

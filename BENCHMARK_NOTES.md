@@ -12,3 +12,11 @@ The Hydrogen run hit Gemini's daily free-tier allowance. In the Flash-Lite run, 
 The [Flash-Lite pilot](verification/harbor-flash-lite-pilot.json) passed and recorded successful calls to both providers after the fix for null optional read arguments. Reference cost uses catalog rates and reported usage. Actual paid totals are pending verification. Cost per pass is undefined for configurations with zero passes.
 
 The [original predictions](PREDICTIONS.md) were preserved. A 429 by itself does not establish overlapping Pi processes, and normalized usage alone cannot show whether the provider omitted a cache field. The three prediction outcomes require a separate audit.
+
+## Shell recovery after the benchmark
+
+The follow-up patch gives the frontier model one continuation after the specific Groq missing-command error, subject to the existing shell, budget, and tool-history rules. It was verified in a scripted Pi 1.9.0 regression on the Mac. The held-out scores above were recorded before this patch. Live held-out performance with the patch has not been measured.
+
+```bash
+node tests/pi-smoke.mjs --groq-shell-recovery
+```
