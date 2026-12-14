@@ -27,8 +27,15 @@ export default function mock(pi) {
       4: ["write", { path: "auth/guard.txt", content: "frontier only" }],
       5: ["write", { path: "auth/guard.txt", content: "frontier only" }],
     }
+    const rangeReads = {
+      1: standardTools[1],
+      2: standardTools[2],
+      3: ["read", { path: "fixture.txt", offset: null, limit: null }],
+      4: ["read", { path: "fixture.txt", offset: 2, limit: 1 }],
+    }
     const tool = scenario === "gemini-replay" && call === 2 ? ["bash", { command: "ls -1" }]
-      : outage ? null : scenario === "repeated-edits" ? edits[call] : standardTools[call]
+      : outage ? null : scenario === "repeated-edits" ? edits[call]
+      : scenario === "groq-null-read" ? rangeReads[call] : standardTools[call]
     const stopReason = outage && call === 1 ? "error" : tool ? "toolUse" : "stop"
     const response = {
       role: "assistant", api: model.api, model: model.id, provider: model.provider, timestamp: Date.now(),
@@ -55,7 +62,32 @@ export default function mock(pi) {
         content: typeof message.content === "string" ? message.content : message.content?.map(block =>
           block.type === "toolCall" ? { type: "tool_use" } : block),
       }))
-      await options?.onPayload?.({ model: model.id, reasoning: options.reasoning, messages, mock: true })
+      const payload = { model: model.id, reasoning: options.reasoning, messages, mock: true }
+      if (scenario === "groq-null-read") {
+        const read = getCurrentTools(context.messages).find(tool => tool.name === "read")
+        payload.tools = [{ type: "function", function: { name: read.name, parameters: read.parameters } }]
+        const sent = await options?.onPayload?.(payload) ?? payload
+        const { properties, required } = sent.tools[0].function.parameters
+        const expectedTypes = model.provider === "groq" ? ["number", "null"] : "number"
+        assert.deepEqual(properties.offset.type, expectedTypes)
+        assert.deepEqual(properties.limit.type, expectedTypes)
+        assert.equal(properties.path.type, "string")
+        assert.deepEqual(required, ["path"])
+        if (call === 4 || call === 5) {
+          const result = context.messages.filter(message => message.role === "toolResult").at(-1)
+          assert.equal(result.isError, false)
+          const text = result.content.find(block => block.type === "text").text
+          if (call === 4) {
+            assert.match(text, /Copperroute smoke fixture/)
+            assert.match(text, /Second line/)
+          } else {
+            assert.match(text, /^Second line\./)
+            assert.doesNotMatch(text, /Copperroute smoke fixture/)
+          }
+        }
+      } else {
+        await options?.onPayload?.(payload)
+      }
       if (stopReason === "error") {
         stream.push({ type: "error", reason: "error", error: response })
       } else {
@@ -68,7 +100,9 @@ export default function mock(pi) {
   }
   const frontier = process.env.COPPERROUTE_SMOKE === "gemini-replay"
     ? ["google", "gemini-4-fixture"] : ["mock-frontier", "frontier"]
-  for (const [provider, id] of [frontier, ["mock-economy", "economy"]]) {
+  const economy = process.env.COPPERROUTE_SMOKE === "groq-null-read"
+    ? ["groq", "openai/gpt-oss-120b"] : ["mock-economy", "economy"]
+  for (const [provider, id] of [frontier, economy]) {
     pi.registerProvider(provider, {
       baseUrl: "http://127.0.0.1:1", apiKey: "fixture-key", api: "mock-test-" + id, streamSimple,
       models: [{ id, name: id, reasoning: true, input: ["text"], contextWindow: 100000, maxTokens: 4096,

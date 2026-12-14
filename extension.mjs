@@ -17,6 +17,26 @@ const specSchema = Type.Object({
   deliverable: Type.String({ minLength: 1 }),
 })
 
+function allowNullReadRange(payload) {
+  if (!Array.isArray(payload?.tools)) return payload
+  const index = payload.tools.findIndex(tool => tool.type === "function" && tool.function?.name === "read")
+  if (index < 0) return payload
+  const read = payload.tools[index]
+  const parameters = read.function.parameters
+  const properties = { ...parameters?.properties }
+  let changed = false
+  for (const field of ["offset", "limit"]) {
+    if (properties[field]?.type === "number" && !parameters.required?.includes(field)) {
+      properties[field] = { ...properties[field], type: ["number", "null"] }
+      changed = true
+    }
+  }
+  if (!changed) return payload
+  const tools = [...payload.tools]
+  tools[index] = { ...read, function: { ...read.function, parameters: { ...parameters, properties } } }
+  return { ...payload, tools }
+}
+
 export default function copperroute(pi) {
   const policyText = readFileSync(process.env.COPPERROUTE_POLICY ?? new URL("./policy.json", import.meta.url), "utf8")
   const policy = JSON.parse(policyText)
@@ -219,16 +239,20 @@ export default function copperroute(pi) {
     checkpoint()
   })
 
-  pi.on("before_provider_request", (event) => {
-    if (!task?.current || compactionStart !== undefined) return
-    const turn = task.current
-    turn.requestAt ??= Date.now()
-    turn.attempts += 1
-    if (turn.row) {
-      turn.row.requestAttempts = turn.attempts
-      turn.row.encodedPayloadTokensApprox = countTokens(event.payload)
-      turn.row.contextObservation.encoded = payloadContext(event.payload)
+  pi.on("before_provider_request", (event, ctx) => {
+    // Pi already treats null as omitted for these optional arguments.
+    const payload = ctx.model?.provider === "groq" ? allowNullReadRange(event.payload) : event.payload
+    if (task?.current && compactionStart === undefined) {
+      const turn = task.current
+      turn.requestAt ??= Date.now()
+      turn.attempts += 1
+      if (turn.row) {
+        turn.row.requestAttempts = turn.attempts
+        turn.row.encodedPayloadTokensApprox = countTokens(payload)
+        turn.row.contextObservation.encoded = payloadContext(payload)
+      }
     }
+    if (payload !== event.payload) return payload
   })
 
   pi.on("after_provider_response", event => {

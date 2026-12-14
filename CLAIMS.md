@@ -13,4 +13,4 @@
 | A longer warm prefix can make the frontier call cheaper than switching. | High for the stated forecast inputs | `tests/router.test.mjs` and `policy.json` |
 | Harbor 0.28.0 resolves the adapter, model and exact task filter. | High for configuration resolution | `verification/harbor-config.json` |
 
-The historical pilot supports integration and a cold switch. Its reference costs use catalog rates and its verifier measures one local task. Claims about held-out accuracy, warm-cache forecast accuracy, actual spend, and general savings remain pending.
+The historical pilot supports integration and a cold switch. Its reference costs use catalog rates and its verifier measures one local task. The [held-out results](RESULTS.md) give observed pass counts and forecast errors for these runs. Actual paid spend and general savings remain unverified.

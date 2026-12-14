@@ -5,3 +5,4 @@ __pycache__/
 auth.json
 .copperroute/
 .tuning/
+runs/

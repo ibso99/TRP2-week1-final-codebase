@@ -1,7 +1,7 @@
 # Known gaps
 
-- The five shared SWE-rebench IDs are in `HELDOUT.md`. Official A/B/Best outputs are pending. The Gemini/Groq Harbor pilot is a local task with one trial per mode. The default rules engine is provisional. Benchmark accuracy, savings, forecast accuracy, and latency remain unmeasured on the official tasks.
-- The pilot used 0.1.2 and all three modes logged a successful-edit observer exception. Version 0.1.3 fixes the missing map and verifies the escalation in a scripted Pi run. A fresh live run of 0.1.3 is pending.
+- The five shared SWE-rebench IDs are in `HELDOUT.md`. The [Flash-Lite/Groq comparison](RESULTS.md) completed all 15 trials with one pass in A and no passes in B or Best. Provider interruptions limit the interpretation of these pass counts and timings.
+- The pilot used 0.1.2 and all three modes logged a successful-edit observer exception. Version 0.1.3 fixes the missing map and verifies the escalation in a scripted Pi run. The subsequent Flash-Lite/Groq pilot ran 0.1.3 and passed.
 - The prefix estimator uses approximate token counts and assumes repeated model and effort settings preserve up to the previously cached token count. Provider tokenization, message formatting, tokenizer changes, cache eligibility, TTL and incidental prompt mutations can change the bill.
 - The spend ceiling is checked using next-call estimates. Long outputs, native retries and Pi-initiated compaction calls may exceed it. The report uses provider usage available through Pi, and costs are derived from catalog rates. Discounts, credits and provider-side usage absent from Pi require separate invoice reconciliation.
 - The benchmark report requires usage and cost for every completed request. It counts failed attempts without usage and calculates reference spend from the usage providers reported.

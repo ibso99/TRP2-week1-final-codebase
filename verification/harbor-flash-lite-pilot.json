@@ -1,0 +1,33 @@
+{
+  "scope": "Local Harbor pilot run after the read schema fix and before the shell recovery fix",
+  "trial": "copperroute__duration-1__A5ddQnW",
+  "policySha256": "917c178e6cd0cd6e87cb7788ec1a9b0e98f727d50d79bc5ecbf7d435886e208b",
+  "verifierReward": 1.0,
+  "decisions": [
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "outcome": "toolUse",
+      "rule": "engine_advice"
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "outcome": "toolUse",
+      "rule": "wait_for_clean_turns"
+    },
+    {
+      "model": "groq/openai/gpt-oss-120b",
+      "outcome": "toolUse",
+      "rule": "engine_advice"
+    },
+    {
+      "model": "groq/openai/gpt-oss-120b",
+      "outcome": "toolUse",
+      "rule": "engine_advice"
+    },
+    {
+      "model": "groq/openai/gpt-oss-120b",
+      "outcome": "stop",
+      "rule": "engine_advice"
+    }
+  ]
+}

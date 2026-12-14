@@ -2,7 +2,7 @@
 
 Copperroute selects the model and reasoning effort for each Pi call. It can also route a bounded analysis subtask in a fresh context. It records the policy rule, expected cost and provider usage behind each decision.
 
-The saved [Harbor pilot](verification/harbor-pilot.json) confirms that Pi loaded Copperroute in A, B and Best. Each configuration passed the same local verifier. Best switched from Gemini to Groq on its third model call. The official held-out comparison remains pending in [RESULTS.md](RESULTS.md).
+The saved [Harbor pilot](verification/harbor-pilot.json) confirms that Pi loaded Copperroute in A, B and Best. Each configuration passed the same local verifier. Best switched from Gemini to Groq on its third model call. The [held-out results](RESULTS.md) and [benchmark notes](BENCHMARK_NOTES.md) record the Flash-Lite/Groq comparison and the earlier Hydrogen/Groq run.
 
 ## Project contributions
 
@@ -72,7 +72,7 @@ Run the short coding pilot first. It checks that Harbor starts Pi, mounts the se
 
 ```sh
 python -m eval.run B eval/pilot/ids.md --local-dataset eval/pilot \
-  --policy policy-free-tier.json --env-file .env --tuning
+  --policy policy-flash-lite.json --env-file .env --tuning
 ```
 
 Use `A` and `Best` in place of `B` to check all three modes. Before the graded runs, commit the [five official IDs](HELDOUT.md) and the [original predictions](PREDICTIONS.md). The benchmark pins the trainer-named SWE-rebench leaderboard dataset to Harbor revision 2, published as version 1.0.1. [Harbor dataset release](https://hub.harborframework.com/orgs/swe-rebench/datasets/swe-rebench-leaderboard/2)
@@ -83,7 +83,7 @@ Use `A` and `Best` in place of `B` to check all three modes. Before the graded r
   for mode in A B Best; do
     python -m eval.run "$mode" HELDOUT.md \
       --dataset 'swe-rebench/swe-rebench-leaderboard@2' \
-      --policy policy-free-tier.json --engine rules --env-file .env
+      --policy policy-flash-lite.json --engine rules --env-file .env
   done
   python -m eval.report
 )

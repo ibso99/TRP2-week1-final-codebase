@@ -11,20 +11,22 @@ const logs = join(workspace, "logs")
 const fixture = JSON.parse(readFileSync(join(base, "policy.json"), "utf8"))
 const scenario = process.argv.includes("--gemini-replay") ? "gemini-replay"
   : process.argv.includes("--outage") ? "outage"
+  : process.argv.includes("--groq-null-read") ? "groq-null-read"
   : process.argv.includes("--repeated-edits") ? "repeated-edits" : "standard"
 const [provider, model] = scenario === "gemini-replay" ? ["google", "gemini-4-fixture"] : ["mock-frontier", "frontier"]
 const baseline = `${provider}/${model}`
+const economy = scenario === "groq-null-read" ? "groq/openai/gpt-oss-120b" : "mock-economy/economy"
 const policy = {
-  ...fixture, baseline, economy: "mock-economy/economy",
+  ...fixture, baseline, economy,
   models: {
     [baseline]: fixture.models[fixture.baseline],
-    "mock-economy/economy": fixture.models[fixture.economy],
+    [economy]: fixture.models[fixture.economy],
   },
 }
 const jsonl = file => readFileSync(join(logs, file), "utf8").trim().split("\n").map(line => JSON.parse(line))
 try {
   writeFileSync(join(workspace, "policy.json"), JSON.stringify(policy))
-  writeFileSync(join(workspace, "fixture.txt"), "Copperroute smoke fixture.\n")
+  writeFileSync(join(workspace, "fixture.txt"), "Copperroute smoke fixture.\nSecond line.\n")
   const result = spawnSync(pi, [
     "--print", "--mode", "json", "--no-session", "--no-extensions", "--no-skills", "--no-context-files",
     "--provider", provider, "--model", model, "--thinking", "medium",
@@ -60,6 +62,10 @@ try {
     assert.equal(parent[1].decision.rule, "provider_failover")
     assert.equal(receipt.modelSwitches, 1)
     assert.equal(receipt.callsWithMissingUsage, 1)
+  } else if (scenario === "groq-null-read") {
+    assert.deepEqual(actual, [baseline, baseline, economy, economy, economy])
+    assert.deepEqual(parent.map(row => row.callOutcome), ["toolUse", "toolUse", "toolUse", "toolUse", "stop"])
+    assert.equal(receipt.modelSwitches, 1)
   } else if (scenario === "repeated-edits") {
     assert.deepEqual(actual, [baseline, baseline, baseline])
     assert.equal(parent[1].features.repeatedEdits, 1)
