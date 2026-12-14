@@ -51,6 +51,16 @@ docker run --rm -it --env-file ./.env \
   -v "$PWD:/work" copperroute --provider openai --model gpt-6.2-sol
 ```
 
+### OpenAI subscription routing test
+
+The [OpenAI/Groq policy](policy-openai-groq.json) was tested in interactive Pi 1.9.0. OpenAI calls used a ChatGPT subscription through Pi's `/login`, and Groq calls used a Groq API key.
+
+1. **Groq → Sol.** With Groq GPT-OSS 120B selected, send \`This task is about the auth area. Reply only with ROUTING_OK. Use no tools.\` Run \`/route\` separately. The trace showed GPT-6.2 Sol at medium effort under the sensitive-path rule. Pi's footer showed \`(sub)\`.
+2. **Sol → Groq.** In a new task, ask Pi to read the first six lines of \`package.json\`, \`Dockerfile\`, and \`README.md\` in order, one read call at a time, then give a one-sentence summary. The trace showed Sol for the first two reads and Groq for the third read and final response. Copperroute stepped down after two clean turns.
+
+These checks verified both switch directions in interactive Pi. The Harbor runner requires provider API keys. The [published held-out comparison](RESULTS.md) used Flash-Lite and Groq.
+
+
 ## Verification
 
 ```sh
